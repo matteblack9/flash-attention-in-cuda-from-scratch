@@ -104,8 +104,19 @@ __device__ float dot_product(const float* a, const float* b, int n) {
     return ret;
 }
 
-# Step 7 - matmul (not yet solved)
-# TODO: implement
+# Step 7 - matmul
+__global__ void matmul(const float* a, const float* b, float* c, int m, int k, int n) {
+    // TODO: compute C = A * B for row-major matrices
+
+    int col = blockIdx.x * blockDim.x + threadIdx.x;
+    int row = blockIdx.y * blockDim.y + threadIdx.y;
+
+    if (row < m && col < n) {
+        for (int i = 0; i < k; i++) {
+            c[row*n + col] += a[row*k + i] * b[i*n + col];
+        }
+    }
+}
 
 # Step 8 - transpose (not yet solved)
 # TODO: implement
